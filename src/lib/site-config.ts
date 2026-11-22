@@ -33,7 +33,7 @@ export const SITE_CONFIG = {
   /**
    * Primary business email.
    */
-  email: "biikuyaafric@gmail.com",
+  email: "biikuyatrailsuganda@gmail.com",
 
   /**
    * WhatsApp number in international digits-only format.
