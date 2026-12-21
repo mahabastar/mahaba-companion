@@ -1,6 +1,12 @@
 import kidepoCheetahCard from "@/assets/gallery/kidepo-cheetah-card.jpg";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 
+import { RegionMap } from "@/components/RegionMap";
+import { buildRegionMapSpots } from "@/lib/region-map-data";
+import { listJourneys, listExperiences } from "@/lib/content.functions";
+import { RouteErrorBoundary } from "@/components/RouteBoundary";
+import { useMemo } from "react";
+
 import { SiteNav } from "@/components/SiteNav";
 import { SiteFooter } from "@/components/SiteFooter";
 import { buildPageMeta } from "@/lib/site-config";
@@ -134,10 +140,11 @@ const REGIONS: Record<string, Region> = {
 };
 
 export const Route = createFileRoute("/regions/$region")({
-  loader: ({ params }) => {
+  loader: async ({ params }) => {
     const region = REGIONS[params.region];
     if (!region) throw notFound();
-    return { region: params.region };
+    const [journeys, experiences] = await Promise.all([listJourneys(), listExperiences()]);
+    return { region: params.region, journeys, experiences };
   },
   head: ({ params }) => {
     const region = REGIONS[params.region];
@@ -154,7 +161,8 @@ export const Route = createFileRoute("/regions/$region")({
     });
 
   },
-  notFoundComponent: () => <RegionNotFound />,
+  notFoundComponent: RegionNotFound,
+  errorComponent: (props) => <RouteErrorBoundary {...props} label="region" />,
   component: RegionPage,
 });
 
@@ -178,8 +186,9 @@ function RegionNotFound() {
 }
 
 function RegionPage() {
-  const { region: slug } = Route.useParams();
+  const { region: slug, journeys, experiences } = Route.useLoaderData();
   const region = REGIONS[slug];
+  const mapSpots = useMemo(() => buildRegionMapSpots(slug, region?.spots ?? [], journeys, experiences), [slug, region, journeys, experiences]);
   if (!region) return <RegionNotFound />;
 
   return (
@@ -209,6 +218,14 @@ function RegionPage() {
       <section className="bg-ivory">
         <div className="mx-auto max-w-[900px] px-6 py-16 md:px-10 md:py-24">
           <p className="text-lg leading-relaxed text-charcoal/80 text-pretty">{region.intro}</p>
+        </div>
+      </section>
+
+      <section className="bg-ivory" aria-labelledby="region-map-heading">
+        <div className="mx-auto max-w-[1400px] px-6 pb-16 md:px-10 md:pb-24">
+          <div className="eyebrow !text-forest">Explore the region</div>
+          <h2 id="region-map-heading" className="mt-4 mb-8 font-display text-3xl text-charcoal md:text-4xl">Map of {region.name}</h2>
+          <RegionMap key={slug} spots={mapSpots} regionName={region.name} />
         </div>
       </section>
 

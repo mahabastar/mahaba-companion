@@ -1,6 +1,7 @@
 # Task roadmap
 
 ## In progress
+- [ ] Finish all region maps with sourced coordinates and destination-specific live catalog links
 - [ ] Switch public trip/experience/journal pages to read from database (admin edits go live)
 - [ ] Homepage trust brief: differentiators, registration (80046160141784, URSB, Isunga Central, Kabarole), founder Muzoora Herbert photo, Sept 2026 travel health update, replace testimonials with traveller-submitted testimonials
 

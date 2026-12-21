@@ -1400,7 +1400,7 @@ export const JOURNAL_POSTS: JournalPost[] = [
       { q: "Is Budongo closer to Kampala?", a: "Slightly. Budongo is roughly 4 to 5 hours by road and Kibale roughly 5 to 6 hours." },
       { q: "Can I do the Habituation Experience in both?", a: "Yes. Both forests offer it, and the price differs by forest." },
     ],
-  },,
+  },
 
   {
     slug: "mabamba-swamp-shoebill-tour",

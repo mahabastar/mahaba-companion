@@ -88,7 +88,7 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
-export const Route = createFileRoute("/sitemap.xml")({
+export const Route = createFileRoute("/sitemap___xml")({
   server: {
     handlers: {
       GET: async () => {

@@ -105,7 +105,8 @@ function ExperiencesIndex() {
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
-                to="/experiences/birding"
+                to="/experiences/$slug"
+                params={{ slug: "birding" }}
                 className="inline-flex items-center justify-center rounded-full bg-forest px-6 py-3 text-sm font-medium text-ivory transition-colors hover:bg-forest-deep"
               >
                 Explore birding safaris
@@ -130,19 +131,22 @@ function ExperiencesIndex() {
             </p>
             <div className="mt-6 flex flex-col gap-4">
               <Link
-                to="/travel-journal/chasing-the-shoebill"
+                to="/travel-journal/$slug"
+                params={{ slug: "chasing-the-shoebill" }}
                 className="font-medium text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest"
               >
                 Shoebill birding in Uganda
               </Link>
               <Link
-                to="/regions/central-uganda"
+                to="/regions/$region"
+                params={{ region: "central-uganda" }}
                 className="font-medium text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest"
               >
                 Explore Central Uganda
               </Link>
               <Link
-                to="/regions/western-uganda"
+                to="/regions/$region"
+                params={{ region: "western-uganda" }}
                 className="font-medium text-forest underline decoration-forest/30 underline-offset-4 hover:decoration-forest"
               >
                 Explore Western Uganda

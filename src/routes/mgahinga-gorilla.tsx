@@ -36,7 +36,7 @@ const FAQS = [
   },
 ];
 
-export const Route = createFileRoute("/destinations/mgahinga-gorilla")({
+export const Route = createFileRoute("/mgahinga-gorilla")({
   head: () =>
     buildDestinationHead({
       slug: "mgahinga-gorilla",

@@ -25,7 +25,9 @@ import { Route as FoodGuideRouteImport } from './routes/food-guide'
 import { Route as ForestsRouteImport } from './routes/forests'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as GorillaPermitGuideRouteImport } from './routes/gorilla-permit-guide'
+import { Route as IsUgandaSafeRouteImport } from './routes/is-uganda-safe'
 import { Route as LakesRouteImport } from './routes/lakes'
+import { Route as MgahingaGorillaRouteImport } from './routes/mgahinga-gorilla'
 import { Route as MountainsRouteImport } from './routes/mountains'
 import { Route as NationalParksRouteImport } from './routes/national-parks'
 import { Route as PackingGuideRouteImport } from './routes/packing-guide'
@@ -36,7 +38,7 @@ import { Route as RiversRouteImport } from './routes/rivers'
 import { Route as SafariBudgetCalculatorRouteImport } from './routes/safari-budget-calculator'
 import { Route as SafariPackageRouteImport } from './routes/safari-package'
 import { Route as SeasonalSafariCalendarRouteImport } from './routes/seasonal-safari-calendar'
-import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as Sitemap___xmlRouteImport } from './routes/sitemap___xml'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TravelJournalRouteImport } from './routes/travel-journal'
 import { Route as UgandaCurrencyRouteImport } from './routes/uganda-currency'
@@ -67,6 +69,7 @@ import { Route as DestinationsRwenzoriMountainsRouteImport } from './routes/dest
 import { Route as DestinationsSemulikiRouteImport } from './routes/destinations.semuliki'
 import { Route as DestinationsSipiFallsRouteImport } from './routes/destinations.sipi-falls'
 import { Route as DestinationsTreeClimbingLionsRouteImport } from './routes/destinations.tree-climbing-lions'
+import { Route as DestinationsUgandaBigFiveSafariRouteImport } from './routes/destinations.uganda-big-five-safari'
 import { Route as DestinationsZiwaRhinoSanctuaryRouteImport } from './routes/destinations.ziwa-rhino-sanctuary'
 import { Route as ExperiencesIndexRouteImport } from './routes/experiences.index'
 import { Route as ExperiencesSlugRouteImport } from './routes/experiences.$slug'
@@ -156,9 +159,19 @@ const GorillaPermitGuideRoute = GorillaPermitGuideRouteImport.update({
   path: '/gorilla-permit-guide',
   getParentRoute: () => rootRouteImport,
 } as any)
+const IsUgandaSafeRoute = IsUgandaSafeRouteImport.update({
+  id: '/is-uganda-safe',
+  path: '/is-uganda-safe',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LakesRoute = LakesRouteImport.update({
   id: '/lakes',
   path: '/lakes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MgahingaGorillaRoute = MgahingaGorillaRouteImport.update({
+  id: '/mgahinga-gorilla',
+  path: '/mgahinga-gorilla',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MountainsRoute = MountainsRouteImport.update({
@@ -211,9 +224,9 @@ const SeasonalSafariCalendarRoute = SeasonalSafariCalendarRouteImport.update({
   path: '/seasonal-safari-calendar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
-  id: '/sitemap.xml',
-  path: '/sitemap.xml',
+const Sitemap___xmlRoute = Sitemap___xmlRouteImport.update({
+  id: '/sitemap___xml',
+  path: '/sitemap___xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TermsRoute = TermsRouteImport.update({
@@ -378,6 +391,12 @@ const DestinationsTreeClimbingLionsRoute =
     path: '/destinations/tree-climbing-lions',
     getParentRoute: () => rootRouteImport,
   } as any)
+const DestinationsUgandaBigFiveSafariRoute =
+  DestinationsUgandaBigFiveSafariRouteImport.update({
+    id: '/destinations/uganda-big-five-safari',
+    path: '/destinations/uganda-big-five-safari',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const DestinationsZiwaRhinoSanctuaryRoute =
   DestinationsZiwaRhinoSanctuaryRouteImport.update({
     id: '/destinations/ziwa-rhino-sanctuary',
@@ -437,7 +456,9 @@ export interface FileRoutesByFullPath {
   '/forests': typeof ForestsRoute
   '/gallery': typeof GalleryRoute
   '/gorilla-permit-guide': typeof GorillaPermitGuideRoute
+  '/is-uganda-safe': typeof IsUgandaSafeRoute
   '/lakes': typeof LakesRoute
+  '/mgahinga-gorilla': typeof MgahingaGorillaRoute
   '/mountains': typeof MountainsRoute
   '/national-parks': typeof NationalParksRoute
   '/packing-guide': typeof PackingGuideRoute
@@ -448,7 +469,7 @@ export interface FileRoutesByFullPath {
   '/safari-budget-calculator': typeof SafariBudgetCalculatorRoute
   '/safari-package': typeof SafariPackageRoute
   '/seasonal-safari-calendar': typeof SeasonalSafariCalendarRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sitemap___xml': typeof Sitemap___xmlRoute
   '/terms': typeof TermsRoute
   '/travel-journal': typeof TravelJournalRouteWithChildren
   '/uganda-currency': typeof UgandaCurrencyRoute
@@ -479,6 +500,7 @@ export interface FileRoutesByFullPath {
   '/destinations/semuliki': typeof DestinationsSemulikiRoute
   '/destinations/sipi-falls': typeof DestinationsSipiFallsRoute
   '/destinations/tree-climbing-lions': typeof DestinationsTreeClimbingLionsRoute
+  '/destinations/uganda-big-five-safari': typeof DestinationsUgandaBigFiveSafariRoute
   '/destinations/ziwa-rhino-sanctuary': typeof DestinationsZiwaRhinoSanctuaryRoute
   '/experiences/$slug': typeof ExperiencesSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -504,7 +526,9 @@ export interface FileRoutesByTo {
   '/forests': typeof ForestsRoute
   '/gallery': typeof GalleryRoute
   '/gorilla-permit-guide': typeof GorillaPermitGuideRoute
+  '/is-uganda-safe': typeof IsUgandaSafeRoute
   '/lakes': typeof LakesRoute
+  '/mgahinga-gorilla': typeof MgahingaGorillaRoute
   '/mountains': typeof MountainsRoute
   '/national-parks': typeof NationalParksRoute
   '/packing-guide': typeof PackingGuideRoute
@@ -515,7 +539,7 @@ export interface FileRoutesByTo {
   '/safari-budget-calculator': typeof SafariBudgetCalculatorRoute
   '/safari-package': typeof SafariPackageRoute
   '/seasonal-safari-calendar': typeof SeasonalSafariCalendarRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sitemap___xml': typeof Sitemap___xmlRoute
   '/terms': typeof TermsRoute
   '/uganda-currency': typeof UgandaCurrencyRoute
   '/uganda-explorer': typeof UgandaExplorerRoute
@@ -545,6 +569,7 @@ export interface FileRoutesByTo {
   '/destinations/semuliki': typeof DestinationsSemulikiRoute
   '/destinations/sipi-falls': typeof DestinationsSipiFallsRoute
   '/destinations/tree-climbing-lions': typeof DestinationsTreeClimbingLionsRoute
+  '/destinations/uganda-big-five-safari': typeof DestinationsUgandaBigFiveSafariRoute
   '/destinations/ziwa-rhino-sanctuary': typeof DestinationsZiwaRhinoSanctuaryRoute
   '/experiences/$slug': typeof ExperiencesSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -572,7 +597,9 @@ export interface FileRoutesById {
   '/forests': typeof ForestsRoute
   '/gallery': typeof GalleryRoute
   '/gorilla-permit-guide': typeof GorillaPermitGuideRoute
+  '/is-uganda-safe': typeof IsUgandaSafeRoute
   '/lakes': typeof LakesRoute
+  '/mgahinga-gorilla': typeof MgahingaGorillaRoute
   '/mountains': typeof MountainsRoute
   '/national-parks': typeof NationalParksRoute
   '/packing-guide': typeof PackingGuideRoute
@@ -583,7 +610,7 @@ export interface FileRoutesById {
   '/safari-budget-calculator': typeof SafariBudgetCalculatorRoute
   '/safari-package': typeof SafariPackageRoute
   '/seasonal-safari-calendar': typeof SeasonalSafariCalendarRoute
-  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/sitemap___xml': typeof Sitemap___xmlRoute
   '/terms': typeof TermsRoute
   '/travel-journal': typeof TravelJournalRouteWithChildren
   '/uganda-currency': typeof UgandaCurrencyRoute
@@ -614,6 +641,7 @@ export interface FileRoutesById {
   '/destinations/semuliki': typeof DestinationsSemulikiRoute
   '/destinations/sipi-falls': typeof DestinationsSipiFallsRoute
   '/destinations/tree-climbing-lions': typeof DestinationsTreeClimbingLionsRoute
+  '/destinations/uganda-big-five-safari': typeof DestinationsUgandaBigFiveSafariRoute
   '/destinations/ziwa-rhino-sanctuary': typeof DestinationsZiwaRhinoSanctuaryRoute
   '/experiences/$slug': typeof ExperiencesSlugRoute
   '/journeys/$slug': typeof JourneysSlugRoute
@@ -642,7 +670,9 @@ export interface FileRouteTypes {
     | '/forests'
     | '/gallery'
     | '/gorilla-permit-guide'
+    | '/is-uganda-safe'
     | '/lakes'
+    | '/mgahinga-gorilla'
     | '/mountains'
     | '/national-parks'
     | '/packing-guide'
@@ -653,7 +683,7 @@ export interface FileRouteTypes {
     | '/safari-budget-calculator'
     | '/safari-package'
     | '/seasonal-safari-calendar'
-    | '/sitemap.xml'
+    | '/sitemap___xml'
     | '/terms'
     | '/travel-journal'
     | '/uganda-currency'
@@ -684,6 +714,7 @@ export interface FileRouteTypes {
     | '/destinations/semuliki'
     | '/destinations/sipi-falls'
     | '/destinations/tree-climbing-lions'
+    | '/destinations/uganda-big-five-safari'
     | '/destinations/ziwa-rhino-sanctuary'
     | '/experiences/$slug'
     | '/journeys/$slug'
@@ -709,7 +740,9 @@ export interface FileRouteTypes {
     | '/forests'
     | '/gallery'
     | '/gorilla-permit-guide'
+    | '/is-uganda-safe'
     | '/lakes'
+    | '/mgahinga-gorilla'
     | '/mountains'
     | '/national-parks'
     | '/packing-guide'
@@ -720,7 +753,7 @@ export interface FileRouteTypes {
     | '/safari-budget-calculator'
     | '/safari-package'
     | '/seasonal-safari-calendar'
-    | '/sitemap.xml'
+    | '/sitemap___xml'
     | '/terms'
     | '/uganda-currency'
     | '/uganda-explorer'
@@ -750,6 +783,7 @@ export interface FileRouteTypes {
     | '/destinations/semuliki'
     | '/destinations/sipi-falls'
     | '/destinations/tree-climbing-lions'
+    | '/destinations/uganda-big-five-safari'
     | '/destinations/ziwa-rhino-sanctuary'
     | '/experiences/$slug'
     | '/journeys/$slug'
@@ -776,7 +810,9 @@ export interface FileRouteTypes {
     | '/forests'
     | '/gallery'
     | '/gorilla-permit-guide'
+    | '/is-uganda-safe'
     | '/lakes'
+    | '/mgahinga-gorilla'
     | '/mountains'
     | '/national-parks'
     | '/packing-guide'
@@ -787,7 +823,7 @@ export interface FileRouteTypes {
     | '/safari-budget-calculator'
     | '/safari-package'
     | '/seasonal-safari-calendar'
-    | '/sitemap.xml'
+    | '/sitemap___xml'
     | '/terms'
     | '/travel-journal'
     | '/uganda-currency'
@@ -818,6 +854,7 @@ export interface FileRouteTypes {
     | '/destinations/semuliki'
     | '/destinations/sipi-falls'
     | '/destinations/tree-climbing-lions'
+    | '/destinations/uganda-big-five-safari'
     | '/destinations/ziwa-rhino-sanctuary'
     | '/experiences/$slug'
     | '/journeys/$slug'
@@ -845,7 +882,9 @@ export interface RootRouteChildren {
   ForestsRoute: typeof ForestsRoute
   GalleryRoute: typeof GalleryRoute
   GorillaPermitGuideRoute: typeof GorillaPermitGuideRoute
+  IsUgandaSafeRoute: typeof IsUgandaSafeRoute
   LakesRoute: typeof LakesRoute
+  MgahingaGorillaRoute: typeof MgahingaGorillaRoute
   MountainsRoute: typeof MountainsRoute
   NationalParksRoute: typeof NationalParksRoute
   PackingGuideRoute: typeof PackingGuideRoute
@@ -856,7 +895,7 @@ export interface RootRouteChildren {
   SafariBudgetCalculatorRoute: typeof SafariBudgetCalculatorRoute
   SafariPackageRoute: typeof SafariPackageRoute
   SeasonalSafariCalendarRoute: typeof SeasonalSafariCalendarRoute
-  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  Sitemap___xmlRoute: typeof Sitemap___xmlRoute
   TermsRoute: typeof TermsRoute
   TravelJournalRoute: typeof TravelJournalRouteWithChildren
   UgandaCurrencyRoute: typeof UgandaCurrencyRoute
@@ -887,6 +926,7 @@ export interface RootRouteChildren {
   DestinationsSemulikiRoute: typeof DestinationsSemulikiRoute
   DestinationsSipiFallsRoute: typeof DestinationsSipiFallsRoute
   DestinationsTreeClimbingLionsRoute: typeof DestinationsTreeClimbingLionsRoute
+  DestinationsUgandaBigFiveSafariRoute: typeof DestinationsUgandaBigFiveSafariRoute
   DestinationsZiwaRhinoSanctuaryRoute: typeof DestinationsZiwaRhinoSanctuaryRoute
   JourneysSlugRoute: typeof JourneysSlugRoute
   RegionsRegionRoute: typeof RegionsRegionRoute
@@ -1007,11 +1047,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GorillaPermitGuideRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/is-uganda-safe': {
+      id: '/is-uganda-safe'
+      path: '/is-uganda-safe'
+      fullPath: '/is-uganda-safe'
+      preLoaderRoute: typeof IsUgandaSafeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lakes': {
       id: '/lakes'
       path: '/lakes'
       fullPath: '/lakes'
       preLoaderRoute: typeof LakesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mgahinga-gorilla': {
+      id: '/mgahinga-gorilla'
+      path: '/mgahinga-gorilla'
+      fullPath: '/mgahinga-gorilla'
+      preLoaderRoute: typeof MgahingaGorillaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/mountains': {
@@ -1084,11 +1138,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SeasonalSafariCalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/sitemap.xml': {
-      id: '/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof SitemapDotxmlRouteImport
+    '/sitemap___xml': {
+      id: '/sitemap___xml'
+      path: '/sitemap___xml'
+      fullPath: '/sitemap___xml'
+      preLoaderRoute: typeof Sitemap___xmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/terms': {
@@ -1301,6 +1355,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DestinationsTreeClimbingLionsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/destinations/uganda-big-five-safari': {
+      id: '/destinations/uganda-big-five-safari'
+      path: '/destinations/uganda-big-five-safari'
+      fullPath: '/destinations/uganda-big-five-safari'
+      preLoaderRoute: typeof DestinationsUgandaBigFiveSafariRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/destinations/ziwa-rhino-sanctuary': {
       id: '/destinations/ziwa-rhino-sanctuary'
       path: '/destinations/ziwa-rhino-sanctuary'
@@ -1405,7 +1466,9 @@ const rootRouteChildren: RootRouteChildren = {
   ForestsRoute: ForestsRoute,
   GalleryRoute: GalleryRoute,
   GorillaPermitGuideRoute: GorillaPermitGuideRoute,
+  IsUgandaSafeRoute: IsUgandaSafeRoute,
   LakesRoute: LakesRoute,
+  MgahingaGorillaRoute: MgahingaGorillaRoute,
   MountainsRoute: MountainsRoute,
   NationalParksRoute: NationalParksRoute,
   PackingGuideRoute: PackingGuideRoute,
@@ -1416,7 +1479,7 @@ const rootRouteChildren: RootRouteChildren = {
   SafariBudgetCalculatorRoute: SafariBudgetCalculatorRoute,
   SafariPackageRoute: SafariPackageRoute,
   SeasonalSafariCalendarRoute: SeasonalSafariCalendarRoute,
-  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  Sitemap___xmlRoute: Sitemap___xmlRoute,
   TermsRoute: TermsRoute,
   TravelJournalRoute: TravelJournalRouteWithChildren,
   UgandaCurrencyRoute: UgandaCurrencyRoute,
@@ -1448,6 +1511,7 @@ const rootRouteChildren: RootRouteChildren = {
   DestinationsSemulikiRoute: DestinationsSemulikiRoute,
   DestinationsSipiFallsRoute: DestinationsSipiFallsRoute,
   DestinationsTreeClimbingLionsRoute: DestinationsTreeClimbingLionsRoute,
+  DestinationsUgandaBigFiveSafariRoute: DestinationsUgandaBigFiveSafariRoute,
   DestinationsZiwaRhinoSanctuaryRoute: DestinationsZiwaRhinoSanctuaryRoute,
   JourneysSlugRoute: JourneysSlugRoute,
   RegionsRegionRoute: RegionsRegionRoute,
